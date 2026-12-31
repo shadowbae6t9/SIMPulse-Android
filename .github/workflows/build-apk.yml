@@ -39,6 +39,11 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      - name: Add gradle.properties (AndroidX)
+        working-directory: ${{ steps.locate.outputs.project_dir }}
+        run: |
+          printf "android.useAndroidX=true\nandroid.nonTransitiveRClass=true\norg.gradle.jvmargs=-Xmx2g\n" > gradle.properties
+
       - name: Build Debug APK
         working-directory: ${{ steps.locate.outputs.project_dir }}
         run: gradle assembleDebug --no-daemon
